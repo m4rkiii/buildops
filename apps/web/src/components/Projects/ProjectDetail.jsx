@@ -7,6 +7,7 @@ import ScenarioSimulatorCard from './ScenarioSimulatorCard';
 import SCurveChart from './SCurveChart';
 import ExecutivePdfExporter from '../Reports/ExecutivePdfExporter';
 import ProjectModal from './ProjectModal';
+import NcaCategoryBadge from './NcaCategoryBadge';
 import { getProjectById } from '../../services/api';
 import { ArrowLeft, MapPin, DollarSign, Calendar, AlertCircle, CheckCircle2, TrendingUp, AlertOctagon, AlertTriangle, Cpu, Crown, Edit3 } from 'lucide-react';
 
@@ -202,6 +203,9 @@ export default function ProjectDetail({ project, onBack, token }) {
 
       {/* Interactive What-If Scenario Simulator & AI Copilot */}
       <ScenarioSimulatorCard project={activeProj} token={authToken} />
+
+      {/* NCA Category Auto-Detection */}
+      <NcaCategoryBadge projectId={activeProj.project_id} />
 
       {/* Financial Cash Flow S-Curve & Burn Trajectory Chart */}
       <SCurveChart project={activeProj} />

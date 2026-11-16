@@ -1,5 +1,6 @@
 const db = require('../db');
 const riskService = require('../services/riskService');
+const { classifyNcaCategory, getAllCategories } = require('../services/ncaClassifier');
 
 /**
  * Create a new construction project (FR02/FR09)
@@ -376,6 +377,65 @@ async function getAnomalyCheck(req, res) {
   }
 }
 
+/**
+ * GET /projects/:id/nca-category
+ * Automatically classify a project's NCA category (1–8) from its data.
+ * Also accepts ?budget=&type=&start=&end= for a preview without a saved project.
+ */
+async function getNcaCategory(req, res) {
+  try {
+    const { id } = req.params;
+
+    // --- Support live-preview mode: query params override stored project ---
+    const { budget, type, start, end } = req.query;
+
+    let project;
+    if (id === 'preview') {
+      // Preview mode — build a synthetic project from query params
+      if (!budget) {
+        return res.status(400).json({ error: 'budget query param is required for preview mode' });
+      }
+      project = {
+        budget_ksh: parseFloat(budget),
+        project_type: type || 'Commercial',
+        planned_start_date: start || new Date().toISOString().slice(0, 10),
+        planned_end_date: end || new Date(Date.now() + 180 * 86400000).toISOString().slice(0, 10),
+      };
+    } else {
+      const projectRes = await db.query('SELECT * FROM projects WHERE project_id = $1', [id]);
+      if (projectRes.rows.length === 0) {
+        return res.status(404).json({ error: 'Project not found' });
+      }
+      project = projectRes.rows[0];
+
+      // Apply any override params (useful for "what-if" previews on real projects)
+      if (budget !== undefined) project = { ...project, budget_ksh: parseFloat(budget) };
+      if (type !== undefined) project = { ...project, project_type: type };
+      if (start !== undefined) project = { ...project, planned_start_date: start };
+      if (end !== undefined) project = { ...project, planned_end_date: end };
+
+      // Access control
+      const isRegulator = req.user && (req.user.role === 'nca_regulator' || req.user.role === 'government_officer');
+      const isDemoProject = project.owner_user_id === 'demo-contractor-001';
+      const isOwner = req.user && project.owner_user_id === req.user.user_id;
+      if (!isRegulator && !isDemoProject && !isOwner) {
+        return res.status(403).json({ error: 'Access denied. You do not own this project.' });
+      }
+    }
+
+    const classification = classifyNcaCategory(project);
+
+    return res.status(200).json({
+      project_id: id !== 'preview' ? id : null,
+      classification,
+      all_categories: getAllCategories(),
+    });
+  } catch (err) {
+    console.error('[Project Error] NCA classification failed:', err);
+    return res.status(500).json({ error: 'Internal server error during NCA classification' });
+  }
+}
+
 module.exports = {
   createProject,
   getProjects,
@@ -383,6 +443,7 @@ module.exports = {
   updateProject,
   deleteProject,
   getScheduleForecast,
-  getAnomalyCheck
+  getAnomalyCheck,
+  getNcaCategory,
 };
 

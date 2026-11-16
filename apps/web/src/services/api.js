@@ -190,3 +190,25 @@ export async function getProjectDigest(projectId) {
     headers: getAuthHeaders()
   });
 }
+
+// NCA Category Classification API
+export async function getNcaCategory(projectId) {
+  return safeFetch(`${API_BASE_URL}/projects/${projectId}/nca-category`, {
+    headers: getAuthHeaders()
+  });
+}
+
+/**
+ * Preview NCA classification without a saved project (used in ProjectModal).
+ * Pass budget (KSh), type, start date and end date.
+ */
+export async function previewNcaCategory({ budget, type, start, end }) {
+  const params = new URLSearchParams();
+  if (budget !== undefined && budget !== '') params.set('budget', budget);
+  if (type) params.set('type', type);
+  if (start) params.set('start', start);
+  if (end) params.set('end', end);
+  return safeFetch(`${API_BASE_URL}/projects/preview/nca-category?${params.toString()}`, {
+    headers: getAuthHeaders()
+  });
+}

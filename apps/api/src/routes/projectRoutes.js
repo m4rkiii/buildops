@@ -17,6 +17,7 @@ router.get('/', projectController.getProjects);
 router.get('/:projectId/digest', digestController.getProjectDigest);
 router.get('/:id/schedule-forecast', projectController.getScheduleForecast);
 router.get('/:id/anomaly-check', projectController.getAnomalyCheck);
+router.get('/:id/nca-category', projectController.getNcaCategory);   // NCA auto-classification
 router.get('/:id', projectController.getProjectById);
 router.put('/:id', projectController.updateProject);
 router.delete('/:id', projectController.deleteProject);

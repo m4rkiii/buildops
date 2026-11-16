@@ -1,6 +1,6 @@
-import React, { useState, useEffect } from 'react';
-import { createProject, updateProject } from '../../services/api';
-import { X, Building2, MapPin, DollarSign, Calendar, AlertCircle, Save, Crown } from 'lucide-react';
+import React, { useState, useEffect, useRef } from 'react';
+import { createProject, updateProject, previewNcaCategory } from '../../services/api';
+import { X, Building2, MapPin, DollarSign, Calendar, AlertCircle, Save, Crown, ShieldCheck, Loader2 } from 'lucide-react';
 
 const KENYAN_COUNTIES = [
   'Nairobi', 'Mombasa', 'Kisumu', 'Nakuru', 'Kiambu', 'Machakos', 'Uasin Gishu',
@@ -24,6 +24,11 @@ export default function ProjectModal({ isOpen, onClose, onSaved, projectToEdit }
   const [error, setError] = useState(null);
   const [submitting, setSubmitting] = useState(false);
 
+  // NCA live preview state
+  const [ncaPreview, setNcaPreview] = useState(null);
+  const [ncaLoading, setNcaLoading] = useState(false);
+  const ncaDebounceRef = useRef(null);
+
   useEffect(() => {
     if (projectToEdit) {
       setProjectName(projectToEdit.project_name || '');
@@ -44,6 +49,35 @@ export default function ProjectModal({ isOpen, onClose, onSaved, projectToEdit }
     }
     setError(null);
   }, [projectToEdit, isOpen]);
+
+  // ── Live NCA Preview ────────────────────────────────────────────────────────
+  // Debounce: re-classify whenever budget, projectType, startDate, or endDate change.
+  useEffect(() => {
+    if (!isOpen) return;
+    if (!budget || parseFloat(budget) <= 0) {
+      setNcaPreview(null);
+      return;
+    }
+    clearTimeout(ncaDebounceRef.current);
+    ncaDebounceRef.current = setTimeout(async () => {
+      setNcaLoading(true);
+      try {
+        const res = await previewNcaCategory({
+          budget: parseFloat(budget),
+          type: projectType,
+          start: startDate || undefined,
+          end: endDate || undefined,
+        });
+        setNcaPreview(res?.classification || null);
+      } catch {
+        setNcaPreview(null);
+      } finally {
+        setNcaLoading(false);
+      }
+    }, 600);
+
+    return () => clearTimeout(ncaDebounceRef.current);
+  }, [budget, projectType, startDate, endDate, isOpen]);
 
   if (!isOpen) return null;
 
@@ -176,6 +210,39 @@ export default function ProjectModal({ isOpen, onClose, onSaved, projectToEdit }
               </select>
             </div>
           </div>
+
+          {/* NCA Category Auto-Detected Preview */}
+          {(ncaLoading || ncaPreview) && (
+            <div className="bg-zinc-900 border border-zinc-800 rounded-xl p-3.5">
+              <p className="text-[10px] text-zinc-500 uppercase tracking-wider font-semibold mb-2 flex items-center space-x-1">
+                <ShieldCheck className="w-3 h-3" />
+                <span>Auto-Detected NCA Project Category</span>
+              </p>
+              {ncaLoading ? (
+                <div className="flex items-center space-x-2 text-zinc-500 text-xs">
+                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                  <span>Classifying…</span>
+                </div>
+              ) : ncaPreview ? (
+                <div className="flex items-center justify-between flex-wrap gap-2">
+                  <div className="flex items-center space-x-2">
+                    <span
+                      className="text-xs font-bold px-2.5 py-1 rounded-lg"
+                      style={{
+                        backgroundColor: (ncaPreview.colour || '#6B7280') + '25',
+                        color: ncaPreview.colour || '#6B7280',
+                        border: `1px solid ${(ncaPreview.colour || '#6B7280')}44`,
+                      }}
+                    >
+                      {ncaPreview.category}
+                    </span>
+                    <span className="text-xs text-zinc-300 font-medium">{ncaPreview.uiLabel}</span>
+                  </div>
+                  <span className="text-[10px] text-zinc-500">{ncaPreview.complexity}</span>
+                </div>
+              ) : null}
+            </div>
+          )}
 
           {/* Dates Row */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">

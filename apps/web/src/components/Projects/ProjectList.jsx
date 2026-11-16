@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { getProjects, deleteProject } from '../../services/api';
 import { useAuth } from '../../context/AuthContext';
 import ProjectModal from './ProjectModal';
+import NcaCategoryBadge from './NcaCategoryBadge';
 import { Building2, Plus, MapPin, Calendar, ShieldCheck, Edit3, Trash2, ChevronRight, AlertTriangle, CheckCircle2, AlertOctagon, ShieldAlert, Search, Crown } from 'lucide-react';
 
 export default function ProjectList({ onSelectProject }) {
@@ -291,6 +292,8 @@ export default function ProjectList({ onSelectProject }) {
                       <span>{proj.nca_contractor_grade}</span>
                     </span>
                   )}
+                  {/* Auto-detected NCA category compact badge */}
+                  <NcaCategoryBadge projectId={proj.project_id} compact={true} />
                 </div>
 
                 {/* Budget */}
