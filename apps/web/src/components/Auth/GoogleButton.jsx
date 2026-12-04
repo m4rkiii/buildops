@@ -16,7 +16,6 @@ export default function GoogleButton({ label = "Sign in with Google", className 
         throw new Error("Supabase Auth is not configured. Please set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY.");
       }
       await signInWithGoogle();
-      // Browser redirects to Google OAuth automatically
     } catch (err) {
       setError(err.message || "Failed to connect to Google Auth.");
       setLoading(false);
@@ -26,20 +25,20 @@ export default function GoogleButton({ label = "Sign in with Google", className 
   return (
     <div className="w-full space-y-3">
       {!isSupabaseConfigured && (
-        <div className="bg-zinc-900 border border-zinc-700 rounded-xl p-4 text-left text-xs text-zinc-300 space-y-1.5">
-          <div className="font-bold text-white flex items-center space-x-2">
-            <AlertCircle className="w-4 h-4 shrink-0 text-white" />
+        <div className="bg-beige-100 border border-beige-300 rounded-xl p-4 text-left text-xs text-brown-700 space-y-1.5">
+          <div className="font-bold text-brown-900 flex items-center space-x-2">
+            <AlertCircle className="w-4 h-4 shrink-0 text-brown-700" />
             <span>Supabase Credentials Required</span>
           </div>
-          <p className="text-[11px] text-zinc-400 leading-relaxed">
-            Set <code className="bg-black border border-zinc-700 px-1.5 py-0.5 rounded text-white">VITE_SUPABASE_URL</code> and <code className="bg-black border border-zinc-700 px-1.5 py-0.5 rounded text-white">VITE_SUPABASE_ANON_KEY</code> in Render Environment Variables, then click <strong>Clear Build Cache & Deploy</strong>.
+          <p className="text-[11px] text-brown-500 leading-relaxed">
+            Set <code className="bg-white border border-beige-300 px-1.5 py-0.5 rounded text-brown-900 font-semibold">VITE_SUPABASE_URL</code> and <code className="bg-white border border-beige-300 px-1.5 py-0.5 rounded text-brown-900 font-semibold">VITE_SUPABASE_ANON_KEY</code> in Render Environment Variables, then click <strong>Clear Build Cache &amp; Deploy</strong>.
           </p>
         </div>
       )}
 
       {error && (
-        <div className="bg-zinc-900 border border-white rounded-xl p-3.5 flex items-start space-x-2 text-white font-medium text-xs text-left">
-          <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-white" />
+        <div className="bg-beige-100 border border-brown-600 rounded-xl p-3.5 flex items-start space-x-2 text-brown-900 font-medium text-xs text-left">
+          <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-brown-700" />
           <span>{error}</span>
         </div>
       )}
@@ -48,12 +47,12 @@ export default function GoogleButton({ label = "Sign in with Google", className 
         type="button"
         onClick={handleGoogleClick}
         disabled={loading || !isSupabaseConfigured}
-        className={`w-full bg-white hover:bg-zinc-100 text-black border border-zinc-300 font-bold py-3 px-4 rounded-xl flex items-center justify-center space-x-3 text-xs tracking-wide transition shadow-sm disabled:opacity-50 disabled:cursor-not-allowed ${className}`}
+        className={`w-full bg-white hover:bg-beige-50 text-brown-900 border border-beige-300 hover:border-brown-400 font-bold py-3 px-4 rounded-xl flex items-center justify-center space-x-3 text-xs tracking-wide transition shadow-sm disabled:opacity-50 disabled:cursor-not-allowed ${className}`}
       >
         {loading ? (
-          <div className="w-4 h-4 border-2 border-black border-t-transparent rounded-full animate-spin"></div>
+          <div className="w-4 h-4 border-2 border-brown-800 border-t-transparent rounded-full animate-spin"></div>
         ) : (
-          <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+          <svg className="w-4 h-4 text-brown-800" viewBox="0 0 24 24" fill="currentColor">
             <path
               fill="currentColor"
               d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"

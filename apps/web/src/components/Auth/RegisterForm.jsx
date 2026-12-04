@@ -101,55 +101,57 @@ export default function RegisterForm({ onSuccess }) {
   if (verificationPending) {
     return (
       <div className="space-y-5 pt-2 text-center">
-        <div className="w-12 h-12 bg-zinc-900 text-white rounded-2xl mx-auto flex items-center justify-center border border-zinc-700">
+        <div className="w-12 h-12 bg-brown-800 text-white rounded-2xl mx-auto flex items-center justify-center shadow-md">
           <Mail className="w-6 h-6 text-white" />
         </div>
         <div className="space-y-1.5">
-          <h3 className="text-xl font-bold text-white tracking-tight">
+          <h3 className="text-xl font-bold text-brown-900 tracking-tight">
             Verify Your Email
           </h3>
-          <p className="text-xs text-zinc-400">
-            A confirmation email was sent to <strong className="text-white">{email}</strong>.
+          <p className="text-xs text-brown-500">
+            A confirmation email was sent to <strong className="text-brown-900">{email}</strong>.
           </p>
         </div>
 
-        <div className="bg-black border border-zinc-700 rounded-xl p-4 text-xs text-zinc-300 text-left space-y-2">
-          <div className="flex items-center text-white font-bold mb-1">
-            <CheckCircle2 className="w-4 h-4 text-white mr-1.5 shrink-0" />
+        <div className="bg-beige-100 border border-beige-300 rounded-xl p-4 text-xs text-brown-700 text-left space-y-2">
+          <div className="flex items-center text-brown-900 font-bold mb-1">
+            <CheckCircle2 className="w-4 h-4 text-brown-700 mr-1.5 shrink-0" />
             Mandatory Verification Steps:
           </div>
-          <p className="text-zinc-400">1. Open your inbox for <strong>{email}</strong>.</p>
-          <p className="text-zinc-400">2. Click the confirmation link to activate your username <strong>@{username}</strong>.</p>
-          <p className="text-zinc-400">3. Return here to sign in with your username or email.</p>
+          <p>1. Open your inbox for <strong>{email}</strong>.</p>
+          <p>2. Click the confirmation link to activate your username <strong>@{username}</strong>.</p>
+          <p>3. Return here to sign in with your username or email.</p>
         </div>
 
         <button
           onClick={onSuccess}
-          className="bg-white hover:bg-zinc-200 text-black w-full py-3 rounded-xl text-xs font-bold flex items-center justify-center space-x-2 transition border border-zinc-300"
+          className="bg-brown-800 hover:bg-brown-700 text-white w-full py-3 rounded-xl text-xs font-bold flex items-center justify-center space-x-2 transition shadow-md"
         >
           <span>Return to Sign In</span>
-          <ArrowRight className="w-4 h-4 text-black" />
+          <ArrowRight className="w-4 h-4 text-white" />
         </button>
       </div>
     );
   }
 
   return (
-    <div className="space-y-4 pt-2">
+    <div className="space-y-4 pt-1">
       {/* Google OAuth Register/Login */}
       <GoogleButton label="Sign up with Google" />
 
       {/* Divider */}
       <div className="relative flex items-center my-2">
-        <div className="flex-grow border-t border-zinc-800"></div>
-        <span className="flex-shrink mx-3 text-[10px] text-zinc-400 uppercase tracking-wider font-bold">Or Register with Username</span>
-        <div className="flex-grow border-t border-zinc-800"></div>
+        <div className="flex-grow border-t border-beige-300"></div>
+        <span className="flex-shrink mx-3 text-[10px] text-brown-400 uppercase tracking-wider font-bold">
+          Or Register with Username
+        </span>
+        <div className="flex-grow border-t border-beige-300"></div>
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-4">
         {error && (
-          <div className="bg-zinc-900 border border-white rounded-xl p-3.5 flex items-start space-x-2 text-white text-xs font-medium">
-            <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-white" />
+          <div className="bg-beige-100 border border-brown-600 rounded-xl p-3.5 flex items-start space-x-2 text-brown-900 text-xs font-medium">
+            <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-brown-700" />
             <span>{error}</span>
           </div>
         )}
@@ -157,28 +159,28 @@ export default function RegisterForm({ onSuccess }) {
         {/* Username Input with Availability Status */}
         <div>
           <div className="flex justify-between items-center mb-1.5">
-            <label className="block text-xs font-bold text-zinc-300 uppercase tracking-wider">Username *</label>
+            <label className="block text-xs font-bold text-brown-700 uppercase tracking-wider">Username *</label>
             {usernameStatus === 'checking' && (
-              <span className="text-[11px] text-zinc-400 flex items-center gap-1">
-                <Loader2 className="w-3 h-3 animate-spin text-zinc-400" /> Checking...
+              <span className="text-[11px] text-brown-400 flex items-center gap-1">
+                <Loader2 className="w-3 h-3 animate-spin text-brown-500" /> Checking...
               </span>
             )}
             {usernameStatus === 'available' && (
-              <span className="text-[11px] text-zinc-300 font-bold flex items-center gap-1">
-                <CheckCircle2 className="w-3.5 h-3.5 text-white" /> Available
+              <span className="text-[11px] text-brown-700 font-bold flex items-center gap-1">
+                <CheckCircle2 className="w-3.5 h-3.5 text-brown-700" /> Available
               </span>
             )}
             {usernameStatus === 'taken' && (
-              <span className="text-[11px] text-zinc-400 font-medium flex items-center gap-1">
-                <XCircle className="w-3.5 h-3.5 text-zinc-400" /> Username taken
+              <span className="text-[11px] text-brown-600 font-semibold flex items-center gap-1">
+                <XCircle className="w-3.5 h-3.5 text-brown-600" /> Username taken
               </span>
             )}
             {usernameStatus === 'invalid' && (
-              <span className="text-[11px] text-zinc-400">Min 3 chars (a-z, 0-9, _)</span>
+              <span className="text-[11px] text-brown-500">Min 3 chars (a-z, 0-9, _)</span>
             )}
           </div>
           <div className="relative">
-            <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-zinc-400">
+            <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-brown-400">
               <AtSign className="w-4 h-4" />
             </div>
             <input
@@ -187,12 +189,12 @@ export default function RegisterForm({ onSuccess }) {
               value={username}
               onChange={(e) => setUsername(e.target.value.toLowerCase().replace(/[^a-z0-9_-]/g, ''))}
               placeholder="maina_kamau"
-              className={`w-full bg-black border rounded-xl pl-10 pr-4 py-2.5 text-sm text-white placeholder-zinc-500 focus:outline-none focus:ring-1 transition ${
+              className={`w-full bg-beige-50 border rounded-xl pl-10 pr-4 py-2.5 text-sm text-brown-900 placeholder-brown-400 focus:bg-white focus:outline-none focus:ring-2 transition ${
                 usernameStatus === 'available'
-                  ? 'border-white focus:ring-white'
+                  ? 'border-brown-600 focus:ring-brown-700/15'
                   : usernameStatus === 'taken'
-                  ? 'border-zinc-500 focus:ring-zinc-400'
-                  : 'border-zinc-700 focus:border-white focus:ring-white'
+                  ? 'border-brown-400 focus:ring-brown-500/20'
+                  : 'border-beige-300 focus:border-brown-700 focus:ring-brown-700/15'
               }`}
             />
           </div>
@@ -200,9 +202,9 @@ export default function RegisterForm({ onSuccess }) {
 
         {/* Full Name Input */}
         <div>
-          <label className="block text-xs font-bold text-zinc-300 mb-1.5 uppercase tracking-wider">Full Name *</label>
+          <label className="block text-xs font-bold text-brown-700 mb-1.5 uppercase tracking-wider">Full Name *</label>
           <div className="relative">
-            <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-zinc-400">
+            <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-brown-400">
               <User className="w-4 h-4" />
             </div>
             <input
@@ -211,16 +213,16 @@ export default function RegisterForm({ onSuccess }) {
               value={fullName}
               onChange={(e) => setFullName(e.target.value)}
               placeholder="Eng. Maina Kamau"
-              className="w-full bg-black border border-zinc-700 focus:border-white rounded-xl pl-10 pr-4 py-2.5 text-sm text-white placeholder-zinc-500 focus:outline-none focus:ring-1 focus:ring-white transition"
+              className="w-full bg-beige-50 border border-beige-300 focus:bg-white focus:border-brown-700 rounded-xl pl-10 pr-4 py-2.5 text-sm text-brown-900 placeholder-brown-400 focus:outline-none focus:ring-2 focus:ring-brown-700/15 transition"
             />
           </div>
         </div>
 
         {/* Email Input */}
         <div>
-          <label className="block text-xs font-bold text-zinc-300 mb-1.5 uppercase tracking-wider">Email Address *</label>
+          <label className="block text-xs font-bold text-brown-700 mb-1.5 uppercase tracking-wider">Email Address *</label>
           <div className="relative">
-            <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-zinc-400">
+            <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-brown-400">
               <Mail className="w-4 h-4" />
             </div>
             <input
@@ -229,16 +231,16 @@ export default function RegisterForm({ onSuccess }) {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="maina@buildops.co.ke"
-              className="w-full bg-black border border-zinc-700 focus:border-white rounded-xl pl-10 pr-4 py-2.5 text-sm text-white placeholder-zinc-500 focus:outline-none focus:ring-1 focus:ring-white transition"
+              className="w-full bg-beige-50 border border-beige-300 focus:bg-white focus:border-brown-700 rounded-xl pl-10 pr-4 py-2.5 text-sm text-brown-900 placeholder-brown-400 focus:outline-none focus:ring-2 focus:ring-brown-700/15 transition"
             />
           </div>
         </div>
 
         {/* Password Input */}
         <div>
-          <label className="block text-xs font-bold text-zinc-300 mb-1.5 uppercase tracking-wider">Password (Min 6 chars) *</label>
+          <label className="block text-xs font-bold text-brown-700 mb-1.5 uppercase tracking-wider">Password (Min 6 chars) *</label>
           <div className="relative">
-            <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-zinc-400">
+            <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-brown-400">
               <Lock className="w-4 h-4" />
             </div>
             <input
@@ -248,16 +250,16 @@ export default function RegisterForm({ onSuccess }) {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="••••••••"
-              className="w-full bg-black border border-zinc-700 focus:border-white rounded-xl pl-10 pr-4 py-2.5 text-sm text-white placeholder-zinc-500 focus:outline-none focus:ring-1 focus:ring-white transition"
+              className="w-full bg-beige-50 border border-beige-300 focus:bg-white focus:border-brown-700 rounded-xl pl-10 pr-4 py-2.5 text-sm text-brown-900 placeholder-brown-400 focus:outline-none focus:ring-2 focus:ring-brown-700/15 transition"
             />
           </div>
         </div>
 
         {/* Phone Number Input */}
         <div>
-          <label className="block text-xs font-bold text-zinc-300 mb-1.5 uppercase tracking-wider">Phone Number (Optional)</label>
+          <label className="block text-xs font-bold text-brown-700 mb-1.5 uppercase tracking-wider">Phone Number (Optional)</label>
           <div className="relative">
-            <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-zinc-400">
+            <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-brown-400">
               <Phone className="w-4 h-4" />
             </div>
             <input
@@ -265,14 +267,14 @@ export default function RegisterForm({ onSuccess }) {
               value={phoneNumber}
               onChange={(e) => setPhoneNumber(e.target.value)}
               placeholder="+254712345678"
-              className="w-full bg-black border border-zinc-700 focus:border-white rounded-xl pl-10 pr-4 py-2.5 text-sm text-white placeholder-zinc-500 focus:outline-none focus:ring-1 focus:ring-white transition"
+              className="w-full bg-beige-50 border border-beige-300 focus:bg-white focus:border-brown-700 rounded-xl pl-10 pr-4 py-2.5 text-sm text-brown-900 placeholder-brown-400 focus:outline-none focus:ring-2 focus:ring-brown-700/15 transition"
             />
           </div>
         </div>
 
         {/* Role Selection Grid */}
         <div>
-          <label className="block text-xs font-bold text-zinc-300 mb-1.5 uppercase tracking-wider">Select Platform Role *</label>
+          <label className="block text-xs font-bold text-brown-700 mb-1.5 uppercase tracking-wider">Select Platform Role *</label>
           <div className="grid grid-cols-1 gap-2 max-h-40 overflow-y-auto pr-1">
             {ROLES.map((r) => (
               <div
@@ -280,15 +282,15 @@ export default function RegisterForm({ onSuccess }) {
                 onClick={() => setRole(r.id)}
                 className={`p-3 rounded-xl border text-left cursor-pointer transition flex items-center justify-between ${
                   role === r.id
-                    ? 'bg-white border-white text-black font-bold shadow-md'
-                    : 'bg-black border-zinc-800 text-zinc-400 hover:border-zinc-600'
+                    ? 'bg-brown-800 border-brown-800 text-white font-bold shadow-sm'
+                    : 'bg-beige-50 border-beige-300 text-brown-700 hover:bg-white hover:border-brown-400'
                 }`}
               >
                 <div>
-                  <div className={`text-xs font-bold ${role === r.id ? 'text-black' : 'text-white'}`}>{r.label}</div>
-                  <div className={`text-[11px] ${role === r.id ? 'text-zinc-700' : 'text-zinc-400'}`}>{r.desc}</div>
+                  <div className={`text-xs font-bold ${role === r.id ? 'text-white' : 'text-brown-900'}`}>{r.label}</div>
+                  <div className={`text-[11px] ${role === r.id ? 'text-beige-200' : 'text-brown-500'}`}>{r.desc}</div>
                 </div>
-                {role === r.id && <UserCheck className="w-4 h-4 shrink-0 text-black" />}
+                {role === r.id && <UserCheck className="w-4 h-4 shrink-0 text-white" />}
               </div>
             ))}
           </div>
@@ -298,13 +300,13 @@ export default function RegisterForm({ onSuccess }) {
         <button
           type="submit"
           disabled={submitting || usernameStatus === 'taken' || usernameStatus === 'checking'}
-          className="w-full bg-white hover:bg-zinc-200 text-black py-3 px-4 rounded-xl flex items-center justify-center space-x-2 text-sm font-bold transition disabled:opacity-50 mt-2 border border-zinc-300"
+          className="w-full bg-brown-800 hover:bg-brown-700 text-white py-3 px-4 rounded-xl flex items-center justify-center space-x-2 text-sm font-bold transition disabled:opacity-50 mt-2 border border-white/25 shadow-md shadow-brown-900/15"
         >
           {submitting ? (
-            <div className="w-4 h-4 border-2 border-black border-t-transparent rounded-full animate-spin"></div>
+            <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
           ) : (
             <>
-              <UserCheck className="w-4 h-4 text-black" />
+              <UserCheck className="w-4 h-4 text-white" />
               <span>Create BuildOps Account</span>
             </>
           )}
@@ -313,4 +315,3 @@ export default function RegisterForm({ onSuccess }) {
     </div>
   );
 }
-
